@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
+import { useParams } from 'react-router-dom';
 
 const Pizza = () => {
   const [pizza, setPizza] = useState(null); // Inicialmente null porque no tenemos datos
+  const { id } = useParams(); // Obtenemos el ID de la URL
 
   const getPizza = async () => {
     try {
-      // Endpoint fijo solicitado en el PDF (p001)
-      const res = await fetch('http://localhost:5000/api/pizzas/p001');
+      // Usamos el ID dinámico de la URL
+      const res = await fetch(`http://localhost:5000/api/pizzas/${id}`);
       const data = await res.json();
       setPizza(data);
     } catch (error) {
@@ -16,7 +18,7 @@ const Pizza = () => {
 
   useEffect(() => {
     getPizza();
-  }, []);
+  }, [id]); // Agregamos id como dependencia para recargar si cambia
 
 
   // Renderizado condicional: Si pizza es null (aún cargando), no mostramos la tarjeta

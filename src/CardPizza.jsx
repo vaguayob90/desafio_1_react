@@ -1,4 +1,6 @@
-const CardPizza = ({ name, price, ingredients, img }) => {
+import { Link } from 'react-router-dom';
+
+const CardPizza = ({ id, name, price, ingredients, img }) => {
   return (
     <div className="card h-100 shadow-sm">
       <img src={img} className="card-img-top" alt={name} />
@@ -16,7 +18,7 @@ const CardPizza = ({ name, price, ingredients, img }) => {
       <div className="card-footer bg-white text-center pb-4">
         <h4 className="fw-bold mb-4">Precio: ${price.toLocaleString()}</h4>
         <div className="d-flex justify-content-evenly">
-          <button className="btn btn-outline-dark btn-sm">Ver Más 👀</button>
+          <Link to={`/pizza/${id}`} className="btn btn-outline-dark btn-sm">Ver Más 👀</Link>
           <button className="btn btn-dark btn-sm">Añadir 🛒</button>
         </div>
       </div>
