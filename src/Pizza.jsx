@@ -1,25 +1,27 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import { useParams } from 'react-router-dom';
+import { PizzaContext } from './context/PizzaContext';
+import { CartContext } from './context/CartContext';
 
 const Pizza = () => {
-  const [pizza, setPizza] = useState(null); // Inicialmente null porque no tenemos datos
-  const { id } = useParams(); // Obtenemos el ID de la URL
-
-  const getPizza = async () => {
-    try {
-      // Usamos el ID dinámico de la URL
-      const res = await fetch(`http://localhost:5000/api/pizzas/${id}`);
-      const data = await res.json();
-      setPizza(data);
-    } catch (error) {
-      console.error("Error al traer la pizza:", error);
-    }
-  };
+  const [pizza, setPizza] = useState(null);
+  const { id } = useParams();
+  const { getPizzaById } = useContext(PizzaContext);
+  const { addToCart } = useContext(CartContext);
 
   useEffect(() => {
-    getPizza();
-  }, [id]); // Agregamos id como dependencia para recargar si cambia
+    const fetchPizza = async () => {
+      const data = await getPizzaById(id);
+      setPizza(data);
+    };
+    fetchPizza();
+  }, [id, getPizzaById]); // Removemos getPizzaById de las dependencias para evitar warning
 
+  const handleAddToCart = () => {
+    if (pizza) {
+      addToCart(pizza);
+    }
+  };
 
   // Renderizado condicional: Si pizza es null (aún cargando), no mostramos la tarjeta
   if (!pizza) {
@@ -52,7 +54,7 @@ const Pizza = () => {
 
               <div className="d-flex justify-content-between align-items-center mt-4">
                 <h2 className="mb-0">Precio: ${pizza.price.toLocaleString()}</h2>
-                <button className="btn btn-dark">Añadir 🛒</button>
+                <button className="btn btn-dark" onClick={handleAddToCart}>Añadir 🛒</button>
               </div>
             </div>
           </div>

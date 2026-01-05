@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
+import { useContext } from 'react';
+import { CartContext } from './context/CartContext';
 
 const Navbar = () => {
-  const total = 25000;
+  const { getTotal } = useContext(CartContext);
   const token = false;
 
   return (
@@ -28,7 +30,7 @@ const Navbar = () => {
       {/* Botón Total formateado */}
       <div className="ms-auto">
         <Link to="/cart" className="btn btn-outline-info btn-sm">
-          🛒 Total: ${total.toLocaleString()}
+          🛒 Total: ${getTotal().toLocaleString()}
         </Link>
       </div>
     </nav>
