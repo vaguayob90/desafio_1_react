@@ -1,6 +1,11 @@
-import { useState } from 'react';
+import { useState, useContext } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { UserContext } from './context/UserContext';
 
 const LoginPage = () => {
+  const { login } = useContext(UserContext);
+  const navigate = useNavigate();
+
   // 1. Manejo del estado de los inputs
   const [formData, setFormData] = useState({
     email: '',
@@ -25,9 +30,11 @@ const LoginPage = () => {
 
     // En un entorno real, aquí validarías las credenciales
     if (formData.email === 'test@pizzaria.com' && formData.password === '123456') {
-        alert('Inicio de sesión exitoso!');
+      alert('Inicio de sesión exitoso!');
+      login(formData.email);
+      navigate('/');
     } else {
-        alert('Credenciales incorrectas. Inténtalo de nuevo.');
+      alert('Credenciales incorrectas. Inténtalo de nuevo.');
     }
 
     // Limpiar el formulario después del intento

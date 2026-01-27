@@ -1,8 +1,10 @@
 import { useContext } from 'react';
 import { CartContext } from './context/CartContext';
+import { UserContext } from './context/UserContext';
 
 const Cart = () => {
   const { cart, increaseQuantity, decreaseQuantity, getTotal } = useContext(CartContext);
+  const { token } = useContext(UserContext);
 
   return (
     <div className="container my-5 w-60">
@@ -40,7 +42,12 @@ const Cart = () => {
 
             <div className="mt-4">
               <h2 className="fw-bold">Total: ${getTotal().toLocaleString()}</h2>
-              <button className="btn btn-dark mt-2">Pagar</button>
+              <button
+                className="btn btn-dark mt-2"
+                disabled={!token}
+              >
+                Pagar
+              </button>
             </div>
           </>
         )}

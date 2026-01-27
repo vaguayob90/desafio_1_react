@@ -1,6 +1,11 @@
-import { useState } from 'react';
+import { useState, useContext } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { UserContext } from './context/UserContext';
 
 const RegisterPage = () => {
+  const { login } = useContext(UserContext);
+  const navigate = useNavigate();
+
   // 1. Manejo del estado de los inputs
   const [formData, setFormData] = useState({
     email: '',
@@ -35,6 +40,10 @@ const RegisterPage = () => {
     // Aquí iría la lógica para enviar los datos de registro (por ejemplo, a una API)
     console.log('Datos de Registro:', formData);
     alert(`Usuario ${formData.email} registrado con éxito!`);
+
+    // Iniciar sesión automáticamente después del registro
+    login(formData.email);
+    navigate('/');
 
     // Limpiar el formulario después del envío
     setFormData({

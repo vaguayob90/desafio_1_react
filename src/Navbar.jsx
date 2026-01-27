@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom';
 import { useContext } from 'react';
 import { CartContext } from './context/CartContext';
+import { UserContext } from './context/UserContext';
 
 const Navbar = () => {
   const { getTotal } = useContext(CartContext);
-  const token = false;
+  const { token, logout } = useContext(UserContext);
 
   return (
     <nav className="navbar navbar-expand-lg navbar-dark bg-dark text-white px-4">
@@ -17,7 +18,7 @@ const Navbar = () => {
         {token ? (
           <>
             <Link to="/profile" className="btn btn-outline-light btn-sm">🔓 Profile</Link>
-            <button className="btn btn-outline-light btn-sm">🔒 Logout</button>
+            <button onClick={logout} className="btn btn-outline-light btn-sm">🔒 Logout</button>
           </>
         ) : (
           <>
