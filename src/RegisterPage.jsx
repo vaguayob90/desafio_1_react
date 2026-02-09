@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { UserContext } from './context/UserContext';
 
 const RegisterPage = () => {
-  const { login } = useContext(UserContext);
+  const { register } = useContext(UserContext);
   const navigate = useNavigate();
 
   // 1. Manejo del estado de los inputs
@@ -23,7 +23,7 @@ const RegisterPage = () => {
   };
 
   // 3. Función para manejar el envío del formulario
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     // Validación simple de contraseñas
@@ -37,13 +37,14 @@ const RegisterPage = () => {
       return;
     }
 
-    // Aquí iría la lógica para enviar los datos de registro (por ejemplo, a una API)
-    console.log('Datos de Registro:', formData);
-    alert(`Usuario ${formData.email} registrado con éxito!`);
-
-    // Iniciar sesión automáticamente después del registro
-    login(formData.email);
-    navigate('/');
+    const result = await register(formData.email, formData.password);
+    if (result.ok) {
+      alert(`Usuario ${formData.email} registrado con exito!`);
+      navigate('/');
+    } else {
+      alert(result.error || 'No se pudo registrar.');
+      return;
+    }
 
     // Limpiar el formulario después del envío
     setFormData({

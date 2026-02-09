@@ -22,19 +22,15 @@ const LoginPage = () => {
   };
 
   // 3. Función para manejar el envío del formulario
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // Aquí iría la lógica para enviar los datos de inicio de sesión (por ejemplo, a una API)
-    console.log('Datos de Login:', formData);
-
-    // En un entorno real, aquí validarías las credenciales
-    if (formData.email === 'test@pizzaria.com' && formData.password === '123456') {
-      alert('Inicio de sesión exitoso!');
-      login(formData.email);
+    const result = await login(formData.email, formData.password);
+    if (result.ok) {
+      alert('Inicio de sesion exitoso!');
       navigate('/');
     } else {
-      alert('Credenciales incorrectas. Inténtalo de nuevo.');
+      alert(result.error || 'Credenciales incorrectas. Intentalo de nuevo.');
     }
 
     // Limpiar el formulario después del intento
